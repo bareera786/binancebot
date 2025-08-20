@@ -1,0 +1,6 @@
+2025-08-20 04:28:01,668 - main - INFO - Initializing Professional Trading Bot
+2025-08-20 04:28:06,714 - main - INFO - Starting web dashboard
+2025-08-20 04:28:06,720 - main - INFO - Web dashboard available at http://0.0.0.0:8080
+2025-08-20 04:28:06,721 - main - INFO - Trading Bot is now running
+2025-08-20 04:33:26,935 - main - INFO - Shutting down trading bot...
+2025-08-20 04:33:26,936 - main - INFO - Shutdown complete

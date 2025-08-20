@@ -1,0 +1,65 @@
+body {
+    background-color: #f8f9fa;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navbar-brand {
+    font-weight: bold;
+}
+
+.status-indicator {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 5px;
+}
+
+.status-indicator.running {
+    background-color: #28a745;
+}
+
+.status-indicator.stopped {
+    background-color: #dc3545;
+}
+
+.card {
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+    margin-bottom: 1rem;
+}
+
+.card-header {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #e3e6f0;
+}
+
+.metric {
+    margin-bottom: 0.5rem;
+}
+
+.metric-label {
+    font-weight: 600;
+    color: #6e707e;
+}
+
+.metric-value {
+    float: right;
+    font-weight: 700;
+    color: #4e73df;
+}
+
+.table {
+    font-size: 0.85rem;
+}
+
+.text-success {
+    font-weight: 700;
+}
+
+.text-danger {
+    font-weight: 700;
+}
+
+.btn-group .btn {
+    margin-right: 0.5rem;
+}

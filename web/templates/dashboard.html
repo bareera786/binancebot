@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Trading Bot Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-dark bg-dark">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">AI Trading Bot Dashboard</span>
+            <div id="status" class="navbar-text">
+                <span class="status-indicator"></span>
+                <span class="status-text">Connecting...</span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <!-- Performance Overview -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Performance Overview</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-6">
+                                <div class="metric">
+                                    <span class="metric-label">Total Profit:</span>
+                                    <span id="total-profit" class="metric-value">0.00%</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Win Rate:</span>
+                                    <span id="win-rate" class="metric-value">0.00%</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Total Trades:</span>
+                                    <span id="total-trades" class="metric-value">0</span>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="metric">
+                                    <span class="metric-label">Sharpe Ratio:</span>
+                                    <span id="sharpe-ratio" class="metric-value">0.00</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Max Drawdown:</span>
+                                    <span id="max-drawdown" class="metric-value">0.00%</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Volatility:</span>
+                                    <span id="volatility" class="metric-value">0.00%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Training Status -->
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h5 class="card-title">Training Status</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="metric">
+                            <span class="metric-label">Model Type:</span>
+                            <span id="model-type" class="metric-value">None</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Training Samples:</span>
+                            <span id="training-samples" class="metric-value">0</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Accuracy:</span>
+                            <span id="model-accuracy" class="metric-value">N/A</span>
+                        </div>
+                        <div class="metric">
+                            <span class="metric-label">Last Training:</span>
+                            <span id="last-training" class="metric-value">Never</span>
+                        </div>
+                        <button class="btn btn-primary mt-2" onclick="retrainModel()">Retrain Model</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Positions -->
+            <div class="col-md-6">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Active Positions</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="positions-list">
+                            <p class="text-muted">No active positions</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bot Control -->
+                <div class="card mt-4">
+                    <div class="card-header">
+                        <h5 class="card-title">Bot Control</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="btn-group" role="group">
+                            <button type="button" class="btn btn-success" onclick="startBot()">Start Bot</button>
+                            <button type="button" class="btn btn-danger" onclick="stopBot()">Stop Bot</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trading History -->
+        <div class="row mt-4">
+            <div class="col-12">
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="card-title">Trading History (Last 20 Trades)</h5>
+                    </div>
+                    <div class="card-body">
+                        <div id="trading-history">
+                            <p class="text-muted">No trading history</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+</html>
